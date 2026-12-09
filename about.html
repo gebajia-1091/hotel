@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Reflections – The Trinitarian Hotel</title>
+    <style>
+        :root {
+            --header-image: url('https://i.pinimg.com/736x/75/96/19/759619be8223f38661b818e05b8accf2.jpg');
+            --body-bg-image: url('https://i.pinimg.com/736x/c3/a0/67/c3a067bebb221b08383b497d96d2ae1d.jpg');
+            --wine-red: #722F37;
+            --dark-wine: #4B1822;
+            --text-color: #FFFFFF;
+        }
+
+        @font-face {
+            font-family: 'Nunito';
+            src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'Nunito';
+            src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
+            font-weight: bold;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #1A080D;
+            background-image: var(--body-bg-image);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.65;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            background-color: var(--dark-wine);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--wine-red);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            text-decoration: underline;
+        }
+
+        .logo-mark {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            flex-shrink: 0;
+        }
+
+        .logo-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            text-decoration: underline;
+        }
+
+        /* PAGE LAYOUT CONTAINER */
+        .page-container {
+            max-width: 1000px;
+            margin: 20px auto 40px;
+            padding: 0 15px;
+        }
+
+        /* TOP BANNER IMAGE */
+        .top-banner {
+            width: 100%;
+            height: 140px;
+            background-image: var(--header-image);
+            background-size: cover;
+            background-position: center;
+            border-radius: 6px;
+            border: 2px solid var(--wine-red);
+            margin-bottom: 20px;
+        }
+
+        /* PLAIN COLOR MAIN CONTAINER BOX */
+        .main-box {
+            width: 100%;
+            background-color: var(--wine-red);
+            border-radius: 8px;
+            border: 2px solid var(--dark-wine);
+            padding: 45px 32px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .tagline-badge {
+            display: inline-block;
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #f5ecee;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* INDIVIDUAL REFLECTION CONTAINERS */
+        .reflections-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .reflection-card {
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .member-num {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f3c6cc;
+        }
+
+        .reflection-card h2 {
+            font-size: 19px;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            padding-bottom: 8px;
+            margin-bottom: 2px;
+        }
+
+        .reflection-card p {
+            font-size: 14px;
+            color: #f0e6e8;
+        }
+
+        .reflection-placeholder {
+            font-style: italic;
+            color: #e6cfd3;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            .main-box {
+                padding: 30px 20px;
+            }
+
+            .reflections-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="index.html" class="logo" title="Back to Home">
+            <span class="logo-mark"><img src="logo.jpg" alt="The Trinitarian Hotel Logo"></span>
+            <span>The Trinitarian Hotel</span>
+        </a>
+        <nav>
+            <a href="front-desk.html">Front Desk</a>
+            <a href="housekeeping.html">Housekeeping</a>
+            <a href="reflections.html">Group Reflection</a>
+            <a href="about.html" class="active">About</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <!-- TOP BANNER -->
+        <div class="top-banner"></div>
+
+        <!-- MAIN CONTAINER -->
+        <main class="main-box">
+            <div class="page-header">
+                <div class="tagline-badge">Group 4 • Personal Takeaways</div>
+                <h1>Individual Reflections</h1>
+                <p>
+                    Personal reflections from each member of Group 4 on our Front Office roleplay, Housekeeping tasks, and teamwork throughout the term.
+                </p>
+            </div>
+
+            <!-- ONE CONTAINER PER MEMBER (ARRAY-DRIVEN) -->
+            <div class="reflections-grid" id="individual-reflections-container"></div>
+        </main>
+    </div>
+
+    <script>
+        const individualReflections = [
+            {
+                name: "Jia Geba",
+                paragraphs: [
+                    "My main contribution to the project was writing code for variables, loops, and arrays, while also helping with CSS styling and supporting my groupmates. Working through the three Mini-PETAs strengthened my grasp of the different functions in a Hotel—especially the Front Desk and Housekeeping, storing information in variables and arrays, and automating repetitive tasks with loops—and showed me how valuable step-by-step testing is before moving forward. Creating the website taught me how programming logic and visual design work hand in hand, turning data and repetition into clean, structured pages through CSS. Along the way, I ran into challenges such as fixing loop/array bugs and keeping styling consistent across sections, which I worked through by tracing the code carefully and adjusting changes one piece at a time. Beyond my own coding and styling tasks, I contributed to the group by helping teammates debug issues, explain how sections worked, and keep our overall progress moving smoothly toward completion."
+                ]
+            },
+            {
+                name: "Eight Yak",
+                paragraphs: [
+                    "I wrote the group reflection and assisted my less experienced members when they needed aiding in coding and direction. The biggest skill and knowledge I've learned in these performance tasks, were that it's not always easy to collaborate with your peers, but it really changes how you view yourself. I helped recommend some design choices and as stated help in trying to find errors and new approaches in the code, as I was unfortunately unable to get my hands on the laptop. And that's what I think the biggest challenge I faced alongside communication with some unavailable members. But in the end, I was satisfied in myself as I believe I did what I could to try and support my teammates even without the proper gadgets to directly participate."
+                ]
+            },
+            {
+                name: "Martina Cruz",
+                paragraphs: [
+                    "I helped create the hotel logo and assisted with coding the arrays and switch case for the website. Working on the logo taught me how visual branding sets the mood for a hotel, while helping with the arrays and switch case showed me how organized data and conditional choices make a page interactive. Balancing visual design with coding logic took patience and teamwork, and I am glad I could contribute to both parts of our project."
+                ]
+            },
+            {
+                name: "Gwen Tabora",
+                paragraphs: [
+                    "1. I was responsible for designing the website's CSS and helped assisting in the coding process.",
+                    "2. I learned the importance of teamwork and developed a greater appreciation for coding. Through collaboration, I realized that working together allows us to complete tasks more efficiently.",
+                    "3. I learned that creating a website is both challenging and enjoyable. Although the prpcess required patience and effort, it was fulfilling to see our ideas come to life.",
+                    "4. I encountered difficulties with errors that affected the CSS, causing the design to not display properly. I overcame this by carefully checking the code and making the necessary corrections. 😡😡😡😡 (#hatedat)",
+                    "5. I contributed by creating the CSS, assisting with the coding, and providing encouragement and support to my groupmates throughout the project."
+                ]
+            },
+            {
+                name: "Messer Belvis",
+                paragraphs: [
+                    "1. My contribution was creating an array for the different suits and add their corresponding prices.",
+                    "2. I learned the importance of teamwork, researcch, and proper use of arrays.",
+                    "3. I learned how to use arrays to organize information and make the website more functional.",
+                    "4. I encountered difficulty organizing the array and making sure their prices matched correctly.",
+                    "5. I contributed by completing my assigned task and cooperating with my groupmates to finish the project."
+                ]
+            },
+            {
+                name: "Arkin Bernabe",
+                paragraphs: [
+                    "1. I created the switch case from our website and thats my contribution",
+                    "2. I learned how to properly handle the hotel positions in the right way and respectful way",
+                    "3. I learned how to create a switch case which i didnt know at the first place",
+                    "4. I encountered many challenges such as how to make the switch case since i really dont like coding",
+                    "5. I contributed reflection and some help to the coding"
+                ]
+            },
+            {
+                name: "Khent Allauigan",
+                paragraphs: [
+                    "1. What was my contribution to the project? My main contribution to the project was writing the do-while loop code in JavaScript. I tested my code until it worked properly.",
+                    "2. What did I learn from the three Mini-PETAs? From the three Mini-PETAs, I learned how doing small tasks step by step helps build a bigger final project. Practicing the basics one part at a time made it much easier for me to understand how everything connects together.",
+                    "3. What did I learn while creating the website? While working on the code and website, I learned how a do...while loop works and why small details in coding matter.",
+                    "4. What challenge did I encounter? My biggest challenge was fixing the errors that popped up when I tested my do-while loop in OnlineGDB. At first, the code wouldn't run because of <script> tags and document commands, so I fixed it by removing the HTML tags, using var, and changing the output to print().",
+                    "5. How did I contribute to my group? I contributed to my group by cooperating with my teammates and making sure my assigned tasks were done properly. Whenever I encountered errors in my code, I took the time to fix them right away so they would not slow down our group's progress before our deadline."
+                ]
+            },
+            {
+                name: "Yuan Hizon",
+                paragraphs: [
+                    "1. I created the switch case from our website and thats my contribution",
+                    "2. I learned how to properly handle the hotel positions in the right way and respectful way",
+                    "3. I learned how to create a switch case which i didnt know at the first place",
+                    "4. I encountered many challenges such as how to make the switch case since i really dont like coding",
+                    "5. I contributed reflection and some help to the coding"
+                ]
+            },
+            {
+                name: "Ramil Pamilacan",
+                paragraphs: [
+                    "The clearest takeaway for me is how naturally it fits user-driven tasks, such as ATM menus, login prompts, or game replay screens. In all of these situations, the program must present an action or question to the user first before it can evaluate their response. It also taught me to pay closer attention to small syntax details—like remembering the semicolon after the while condition—and the importance of updating loop variables properly to avoid infinite loops. Overall, understanding when to choose a do-while loop over a standard while loop makes my code cleaner, more logical, and better suited for interactive programs."
+                ]
+            },
+            {
+                name: "Sophia Orbeta",
+                paragraphs: [
+                    "I helped in designing the logo. I learned many things related to hotel sections, like the front desk office and housekeeping sectors that helped in improving my english and cleaning skills. I struggled kinda with like the technical coding stuff so I had to get help from my groupmates. I helped in making the logo and gave ideas to the polishing of the website."
+                ]
+            }
+        ];
+
+        const container = document.getElementById("individual-reflections-container");
+        individualReflections.forEach((member, index) => {
+            const card = document.createElement("article");
+            card.className = "reflection-card";
+            const num = String(index + 1).padStart(2, "0");
+
+            const bodyHtml = member.paragraphs
+                .map(text => {
+                    const isPlaceholder = text.trim().startsWith("[Write ");
+                    return `<p class="${isPlaceholder ? "reflection-placeholder" : ""}">${text}</p>`;
+                })
+                .join("");
+
+            card.innerHTML = `
+                <div class="member-num">Member ${num}</div>
+                <h2>${member.name}</h2>
+                ${bodyHtml}
+            `;
+            container.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>

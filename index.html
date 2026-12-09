@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trinitarian Hotel</title>
+<style>
+:root {
+--header-image: url('https://i.pinimg.com/736x/75/96/19/759619be8223f38661b818e05b8accf2.jpg');
+--body-bg-image: url('https://i.pinimg.com/736x/c3/a0/67/c3a067bebb221b08383b497d96d2ae1d.jpg');
+--wine-red: #722F37;
+--dark-wine: #4B1822;
+--deep-bg: #1A080D;
+--text-color: #FFFFFF;
+}
+
+@font-face {
+font-family: 'Nunito';
+src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
+}
+
+@font-face {
+font-family: 'Nunito';
+src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
+font-weight: bold;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Nunito', sans-serif;
+background-color: var(--deep-bg);
+background-image: var(--body-bg-image);
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center top;
+background-attachment: fixed;
+color: var(--text-color);
+line-height: 1.55;
+}
+
+/* HEADER / NAVBAR */
+header {
+background-color: rgba(75, 24, 34, 0.96);
+padding: 16px 40px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 2px solid var(--wine-red);
+gap: 16px;
+flex-wrap: wrap;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+
+.logo {
+color: #ffffff;
+font-size: 20px;
+font-weight: bold;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo-mark {
+display: inline-block;
+width: 34px;
+height: 34px;
+border-radius: 50%;
+overflow: hidden;
+border: 1px solid rgba(255, 255, 255, 0.4);
+flex-shrink: 0;
+}
+
+.logo-mark img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+nav {
+display: flex;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+nav a {
+color: #ffffff;
+text-decoration: none;
+font-size: 14px;
+font-weight: bold;
+padding: 4px 2px;
+border-bottom: 2px solid transparent;
+transition: border-color 0.2s ease;
+}
+
+nav a:hover {
+border-bottom-color: #ffffff;
+}
+
+/* PAGE LAYOUT CONTAINER */
+.page-container {
+max-width: 1040px;
+margin: 24px auto 48px;
+padding: 0 18px;
+}
+
+/* TOP BANNER IMAGE */
+.top-banner {
+width: 100%;
+height: 150px;
+background-image: var(--header-image);
+background-size: cover;
+background-position: center;
+border-radius: 8px;
+border: 2px solid var(--wine-red);
+margin-bottom: 22px;
+}
+
+/* MAIN CONTAINER BOX */
+.main-box {
+width: 100%;
+background-color: rgba(114, 47, 55, 0.94);
+border-radius: 10px;
+border: 2px solid var(--dark-wine);
+padding: 42px 32px;
+text-align: center;
+box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.tagline-badge {
+display: inline-block;
+background-color: var(--dark-wine);
+border: 1px solid rgba(255, 255, 255, 0.25);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 12px;
+letter-spacing: 1.4px;
+text-transform: uppercase;
+font-weight: bold;
+margin-bottom: 14px;
+color: #ffffff;
+}
+
+.main-box h1 {
+font-size: 38px;
+font-weight: bold;
+line-height: 1.2;
+margin-bottom: 12px;
+color: #ffffff;
+}
+
+.welcome-msg {
+font-size: 15.5px;
+color: #f5ecee;
+max-width: 700px;
+margin: 0 auto 30px;
+}
+
+/* BALANCED 2-COLUMN GRID */
+.info-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+text-align: left;
+}
+
+.info-panel {
+background-color: var(--dark-wine);
+border: 1px solid rgba(255, 255, 255, 0.18);
+border-radius: 8px;
+padding: 22px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+}
+
+.info-panel.span-two {
+grid-column: 1 / -1;
+}
+
+.info-panel h2 {
+font-size: 18px;
+margin-bottom: 10px;
+color: #ffffff;
+padding-bottom: 6px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.info-panel p {
+font-size: 14px;
+color: #f0e6e8;
+margin-bottom: 10px;
+}
+
+.members-list {
+list-style: none;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 8px 16px;
+font-size: 14px;
+color: #f5ecee;
+margin-top: 4px;
+}
+
+.rooms-list {
+list-style: none;
+font-size: 14px;
+color: #f5ecee;
+}
+
+.rooms-list li {
+display: flex;
+justify-content: space-between;
+padding: 7px 0;
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rooms-list li:last-child {
+border-bottom: none;
+}
+
+.services-list {
+list-style: none;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 8px 18px;
+font-size: 14px;
+color: #f5ecee;
+margin-top: 4px;
+}
+
+.services-list li {
+padding: 6px 0;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* CONTROLS & CALCULATOR */
+.service-controls {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin: 12px 0;
+}
+
+select,
+input,
+button {
+font-family: 'Nunito', sans-serif;
+font-size: 14px;
+border-radius: 6px;
+padding: 8px 12px;
+}
+
+select,
+input {
+background-color: #2A0C13;
+color: #ffffff;
+border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+button {
+background-color: var(--wine-red);
+color: #ffffff;
+border: 1px solid rgba(255, 255, 255, 0.35);
+font-weight: bold;
+cursor: pointer;
+transition: background-color 0.2s ease;
+}
+
+button:hover {
+background-color: #8f3c46;
+}
+
+.service-output {
+margin-top: auto;
+padding: 12px 14px;
+background-color: rgba(255, 255, 255, 0.08);
+border-left: 3px solid #e6a8b0;
+border-radius: 5px;
+font-size: 14px;
+color: #ffffff;
+}
+
+.calc-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+padding: 6px 0;
+font-size: 14px;
+}
+
+.calc-row input {
+width: 115px;
+text-align: right;
+}
+
+.calc-total {
+margin-top: 10px;
+padding-top: 10px;
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+display: flex;
+justify-content: space-between;
+font-size: 16px;
+font-weight: bold;
+color: #ffffff;
+}
+
+@media (max-width: 768px) {
+header {
+padding: 16px 20px;
+}
+
+.main-box {
+padding: 30px 18px;
+}
+
+.main-box h1 {
+font-size: 30px;
+}
+
+.info-grid,
+.members-list,
+.services-list {
+grid-template-columns: 1fr;
+}
+
+.info-panel.span-two {
+grid-column: auto;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+<a href="index.html" class="logo">
+<span class="logo-mark"><img src="logo.jpg" alt="The Trinitarian Hotel Logo"></span>
+<span>The Trinitarian Hotel</span>
+</a>
+<nav>
+<a href="front-desk.html">Front Desk</a>
+<a href="housekeeping.html">Housekeeping</a>
+<a href="reflections.html">Group Reflection</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<div class="page-container">
+<!-- TOP BANNER -->
+<div class="top-banner"></div>
+
+<!-- MAIN CENTER BOX -->
+<main class="main-box" id="front-desk">
+<div class="tagline-badge">Lasting Hospitality through Faith, Love, and Hope</div>
+<h1 id="welcome-heading">Welcome to The Trinitarian Hotel</h1>
+<p class="welcome-msg">
+Step into comfort, warmth, and attentive care—crafted by Group 4 to showcase front-office service, housekeeping standards, and hospitality operations.
+</p>
+
+<div class="info-grid">
+<section class="info-panel" id="members">
+<h2>Group 4 Members</h2>
+<ul class="members-list">
+<li>Geba, Jia</li>
+<li>Yak, Eight</li>
+<li>Tabora, Gwen</li>
+<li>Cruz, Martina</li>
+<li>Bernabe, Arkin</li>
+<li>Belvis, Messer</li>
+<li>Pamilacan, Ramil</li>
+<li>Hizon, Yuan</li>
+<li>Orbeta, Sophia</li>
+<li>Allauigan, Khent</li>
+</ul>
+</section>
+
+<section class="info-panel" id="rooms">
+<h2>Rooms & Nightly Rates</h2>
+<ul class="rooms-list" id="rooms-container"></ul>
+</section>
+
+<section class="info-panel span-two" id="hotel-services">
+<h2>Our Hotel Services</h2>
+<ul class="services-list" id="services-container"></ul>
+</section>
+
+<section class="info-panel" id="service-selector">
+<h2>Choose a Hotel Service</h2>
+<p>Select a service below to check how our team assists you:</p>
+<div class="service-controls">
+<select id="service-select" aria-label="Choose a service">
+<option value="Room Cleaning">Room Cleaning</option>
+<option value="Laundry">Laundry</option>
+<option value="Breakfast">Breakfast</option>
+<option value="Room Service">Room Service</option>
+<option value="Airport Transfer">Airport Transfer</option>
+<option value="Spa & Wellness">Spa & Wellness</option>
+<option value="Concierge Assistance">Concierge Assistance</option>
+</select>
+<button type="button" id="check-service-btn">CHECK SERVICE</button>
+</div>
+<div class="service-output" id="service-message">
+Our housekeeping team will prepare your room.
+</div>
+</section>
+
+<section class="info-panel" id="cost-calculator">
+<h2>Stay & Service Total</h2>
+<div class="calc-row">
+<label for="room-price-input">Room Price (₱):</label>
+<input type="number" id="room-price-input" value="500" min="0" step="50">
+</div>
+<div class="calc-row">
+<label for="breakfast-price-input">Breakfast (₱):</label>
+<input type="number" id="breakfast-price-input" value="150" min="0" step="10">
+</div>
+<div class="calc-row">
+<label for="extra-service-input">Extra Service (₱):</label>
+<input type="number" id="extra-service-input" value="100" min="0" step="10">
+</div>
+<div class="service-controls">
+<button type="button" id="calc-add-btn">Calculate Total (+)</button>
+<button type="button" id="calc-discount-btn">Apply ₱50 Voucher (-)</button>
+<button type="button" id="calc-double-btn">2 Nights (*)</button>
+<button type="button" id="calc-split-btn">Split 2 Ways (/)</button>
+</div>
+<div class="calc-total">
+<span>Total:</span>
+<span id="calc-total-display">₱750</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+let userName = prompt("Please enter your name:");
+
+if (userName !== null && userName.trim() !== "") {
+userName = userName.trim();
+alert("Welcome " + userName + "!");
+document.getElementById("welcome-heading").textContent = "Welcome to the Trinitarian Hotel, " + userName + "!";
+}
+
+let suit = ["standard", "deluxe", "suite", "vvip"];
+for (let i = 0; i < suit.length; i++) {
+console.log("Suits Available: " + suit[i]);
+}
+
+let price = [2500, 5500, 10000, 15000];
+for (let i = 0; i < price.length; i++) {
+console.log("Price: ₱" + price[i]);
+}
+
+var roomsContainer = document.getElementById("rooms-container");
+for (let i = 0; i < suit.length; i++) {
+var li = document.createElement("li");
+var roomName = suit[i].toUpperCase();
+var roomPrice = price[i].toLocaleString();
+li.innerHTML = `<span>${roomName}</span><strong>₱${roomPrice}</strong>`;
+roomsContainer.appendChild(li);
+}
+
+
+var services = [
+"Room Cleaning",
+"Laundry",
+"Breakfast",
+"Room Service",
+"Airport Transfer",
+"Spa & Wellness",
+"Concierge Assistance"
+];
+
+var serviceIcons = {
+"Room Cleaning": "",
+"Laundry": "",
+"Breakfast": "",
+"Room Service": "",
+"Airport Transfer": "",
+"Spa & Wellness": "",
+"Concierge Assistance": "️"
+};
+
+var servicesContainer = document.getElementById("services-container");
+for (var i = 0; i < services.length; i++) {
+var serviceItem = document.createElement("li");
+var icon = serviceIcons[services[i]] || "•";
+serviceItem.textContent = icon + " " + services[i];
+servicesContainer.appendChild(serviceItem);
+}
+
+
+function checkHotelService() {
+var selectedService = document.getElementById("service-select").value;
+var message;
+
+switch (selectedService) {
+case "Room Cleaning":
+message = "Our housekeeping team will prepare your room.";
+break;
+case "Laundry":
+message = "Our laundry service takes care of your clothes.";
+break;
+case "Breakfast":
+message = "Enjoy our hotel's breakfast service.";
+break;
+case "Room Service":
+message = "Our room service team is ready to deliver meals straight to your door.";
+break;
+case "Airport Transfer":
+message = "Our transport desk will arrange a smooth pick-up or drop-off for your trip.";
+break;
+case "Spa & Wellness":
+message = "Unwind with a relaxing session scheduled by our wellness staff.";
+break;
+case "Concierge Assistance":
+message = "Our front desk concierge can help with directions, bookings, and local tips.";
+break;
+default:
+message = "Please choose a valid hotel service.";
+}
+
+document.getElementById("service-message").textContent = message;
+}
+
+document.getElementById("check-service-btn").addEventListener("click", checkHotelService);
+
+function getBaseSum() {
+var roomPrice = Number(document.getElementById("room-price-input").value) || 0;
+var breakfastPrice = Number(document.getElementById("breakfast-price-input").value) || 0;
+var extraService = Number(document.getElementById("extra-service-input").value) || 0;
+return roomPrice + breakfastPrice + extraService;
+}
+
+function showTotal(amount) {
+document.getElementById("calc-total-display").textContent = "₱" + amount.toLocaleString();
+}
+
+showTotal(getBaseSum());
+
+document.getElementById("calc-add-btn").addEventListener("click", function () {
+showTotal(getBaseSum());
+});
+
+document.getElementById("calc-discount-btn").addEventListener("click", function () {
+var discounted = getBaseSum() - 50;
+showTotal(discounted < 0 ? 0 : discounted);
+});
+
+document.getElementById("calc-double-btn").addEventListener("click", function () {
+showTotal(getBaseSum() * 2);
+});
+
+document.getElementById("calc-split-btn").addEventListener("click", function () {
+showTotal(getBaseSum() / 2);
+});
+</script>
+
+</body>
+</html>

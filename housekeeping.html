@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housekeeping – The Trinitarian Hotel</title>
+    <style>
+        :root {
+            --header-image: url('https://i.pinimg.com/736x/75/96/19/759619be8223f38661b818e05b8accf2.jpg');
+            --body-bg-image: url('https://i.pinimg.com/736x/c3/a0/67/c3a067bebb221b08383b497d96d2ae1d.jpg');
+            --wine-red: #722F37;
+            --dark-wine: #4B1822;
+            --text-color: #FFFFFF;
+        }
+
+        @font-face {
+            font-family: 'Nunito';
+            src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'Nunito';
+            src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
+            font-weight: bold;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #1A080D;
+            background-image: var(--body-bg-image);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            background-color: var(--dark-wine);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--wine-red);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            text-decoration: underline;
+        }
+
+        .logo-mark {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            flex-shrink: 0;
+        }
+
+        .logo-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            text-decoration: underline;
+        }
+
+        /* PAGE LAYOUT CONTAINER */
+        .page-container {
+            max-width: 1000px;
+            margin: 20px auto 40px;
+            padding: 0 15px;
+        }
+
+        /* TOP BANNER IMAGE */
+        .top-banner {
+            width: 100%;
+            height: 140px;
+            background-image: var(--header-image);
+            background-size: cover;
+            background-position: center;
+            border-radius: 6px;
+            border: 2px solid var(--wine-red);
+            margin-bottom: 20px;
+        }
+
+        /* PLAIN COLOR MAIN CONTAINER BOX */
+        .main-box {
+            width: 100%;
+            background-color: var(--wine-red);
+            border-radius: 8px;
+            border: 2px solid var(--dark-wine);
+            padding: 45px 32px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .tagline-badge {
+            display: inline-block;
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #f5ecee;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* TWO-COLUMN CONTENT */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .panel {
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 24px;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .panel p {
+            font-size: 14px;
+            color: #f0e6e8;
+            margin-bottom: 10px;
+        }
+
+        .panel ul {
+            padding-left: 18px;
+            font-size: 14px;
+            color: #f5ecee;
+        }
+
+        .panel li {
+            margin-bottom: 8px;
+        }
+
+        /* ARRAY-DRIVEN CHECKLIST / STANDARDS */
+        .standards-box {
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .standards-header {
+            margin-bottom: 16px;
+        }
+
+        .standards-header h2 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .standards-header p {
+            font-size: 14px;
+            color: #f0e6e8;
+        }
+
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .standard-card {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .standard-tag {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f3c6cc;
+            margin-bottom: 4px;
+        }
+
+        .standard-card h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .standard-card p {
+            font-size: 13.5px;
+            color: #f0e6e8;
+        }
+
+        /* HOUSEKEEPING TOOLS & DOCUMENTATION GALLERY */
+        .docs-box {
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 24px;
+        }
+
+        .docs-header {
+            margin-bottom: 18px;
+        }
+
+        .docs-header h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .docs-header p {
+            font-size: 14px;
+            color: #f0e6e8;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .photo-card {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* PORTRAIT FRAME SO FULL TOOLS ARE VISIBLE WITHOUT CROPPING */
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: #1A080D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .photo-body {
+            padding: 16px;
+        }
+
+        .photo-label {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f3c6cc;
+            margin-bottom: 4px;
+        }
+
+        .photo-body h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .photo-body p {
+            font-size: 13.5px;
+            color: #f0e6e8;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            .main-box {
+                padding: 30px 20px;
+            }
+
+            .content-grid,
+            .standards-grid,
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="index.html" class="logo" title="Back to Home">
+            <span class="logo-mark"><img src="logo.jpg" alt="The Trinitarian Hotel Logo"></span>
+            <span>The Trinitarian Hotel</span>
+        </a>
+        <nav>
+            <a href="front-desk.html">Front Desk</a>
+            <a href="housekeeping.html" class="active">Housekeeping</a>
+            <a href="reflections.html">Group Reflection</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <!-- TOP BANNER -->
+        <div class="top-banner"></div>
+
+        <!-- MAIN CONTAINER -->
+        <main class="main-box">
+            <div class="page-header">
+                <div class="tagline-badge">Cleanliness, Comfort & Care</div>
+                <h1>Hotel Housekeeping Department</h1>
+                <p>
+                    The Housekeeping Department maintains the cleanliness, hygiene, and welcoming atmosphere of every guest room and public area at The Trinitarian Hotel—ensuring a safe, spotless, and comfortable stay for every guest.
+                </p>
+            </div>
+
+            <!-- OVERVIEW & POLICIES -->
+            <div class="content-grid">
+                <section class="panel">
+                    <h2>Functions of Housekeeping</h2>
+                    <ul>
+                        <li><strong>Guest Room Cleaning & Sanitization:</strong> Makes beds, vacuums floors, disinfects bathrooms, and prepares rooms for incoming guests.</li>
+                        <li><strong>Linen & Laundry Management:</strong> Replaces fresh bedsheets, pillowcases, bath towels, and robes daily or upon request.</li>
+                        <li><strong>Public Area Maintenance:</strong> Keeps lobbies, hallways, lounges, and restrooms neat and odor-free.</li>
+                        <li><strong>Inventory & Lost-and-Found:</strong> Restocks toiletries and safeguards items left behind by guests.</li>
+                    </ul>
+                </section>
+
+                <section class="panel">
+                    <h2>Service Schedule & Policies</h2>
+                    <p><strong>Daily Room Service:</strong> 8:00 AM – 4:00 PM</p>
+                    <p><strong>Turndown Service:</strong> 6:00 PM – 8:00 PM (upon request)</p>
+                    <p><strong>Extra Amenities:</strong> Additional pillows, blankets, towels, and hygiene kits are available 24/7 via the Front Desk.</p>
+                    <p><strong>Privacy Signs:</strong> Please hang the <em>"Do Not Disturb"</em> or <em>"Make Up Room"</em> tag outside your door.</p>
+                </section>
+            </div>
+
+            <!-- ARRAY-DRIVEN HOUSEKEEPING CHECKLIST -->
+            <section class="standards-box">
+                <div class="standards-header">
+                    <h2>Standard Room Preparation Checklist</h2>
+                    <p>Key steps our housekeeping staff follows before marking a room ready for check-in:</p>
+                </div>
+                <div class="standards-grid" id="checklist-container"></div>
+            </section>
+
+            <!-- HOUSEKEEPING EQUIPMENT & ROLEPLAY DOCUMENTATION -->
+            <section class="docs-box" id="housekeeping-docs">
+                <div class="docs-header">
+                    <h2>Housekeeping Equipment & Roleplay Documentation</h2>
+                    <p>
+                        Essential protective gear and cleaning tools used by our Housekeeping staff, along with their specific purposes during room sanitization.
+                    </p>
+                </div>
+                <div class="photo-grid" id="hk-photos-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const housekeepingTasks = [
+            {
+                step: "Task 01",
+                title: "Airing & Stripping Used Linens",
+                detail: "Open windows for fresh air, remove used bedsheets and towels, and clear trash bins before cleaning."
+            },
+            {
+                step: "Task 02",
+                title: "Bed Making",
+                detail: "Dress mattresses with fresh fitted sheets, flat sheets, duvets, and fluffed pillows neatly aligned."
+            },
+            {
+                step: "Task 03",
+                title: "Bathroom Disinfection & Restocking",
+                detail: "Sanitize sinks, mirrors, showers, and toilets, then replenish fresh towels, soap, shampoo, and tissue."
+            },
+            {
+                step: "Task 04",
+                title: "Dusting, Vacuuming & Final Check",
+                detail: "Wipe furniture and switches, vacuum carpets or mop floors, and verify room lights and air conditioning."
+            }
+        ];
+
+        const checklistContainer = document.getElementById("checklist-container");
+        housekeepingTasks.forEach(task => {
+            const card = document.createElement("div");
+            card.className = "standard-card";
+            card.innerHTML = `
+                <div class="standard-tag">${task.step}</div>
+                <h3>${task.title}</h3>
+                <p>${task.detail}</p>
+            `;
+            checklistContainer.appendChild(card);
+        });
+
+        const housekeepingPhotos = [
+            {
+                photoNumber: "Equipment 01",
+                title: "Housekeeping Apron",
+                image: "apron.jpg",
+                description: "Purpose: Protects the staff's uniform from dirt, water splashes, and cleaning chemicals while keeping small cleaning supplies within easy reach."
+            },
+            {
+                photoNumber: "Equipment 02",
+                title: "Cleaning Gloves",
+                image: "gloves.jpg",
+                description: "Purpose: Shields hands from harsh disinfectants, germs, and hot water while maintaining strict hygiene when sanitizing surfaces and bathrooms."
+            },
+            {
+                photoNumber: "Equipment 03",
+                title: "Spray Bottle",
+                image: "spray bottle.jpg",
+                description: "Purpose: Dispenses an even mist of sanitizing or glass-cleaning solution onto tables, counters, and fixtures without wasting liquid."
+            },
+            {
+                photoNumber: "Documentation 04",
+                title: "Surface Sanitization in Action",
+                image: "clean.jpg",
+                description: "Housekeeping staff working together—spraying and wiping down desk surfaces using proper protective gear to ensure a spotless guest area."
+            }
+        ];
+
+        const hkPhotosContainer = document.getElementById("hk-photos-container");
+        housekeepingPhotos.forEach(photo => {
+            const card = document.createElement("article");
+            card.className = "photo-card";
+
+            card.innerHTML = `
+                <div class="photo-frame">
+                    <img src="${encodeURI(photo.image)}" alt="${photo.title}">
+                </div>
+                <div class="photo-body">
+                    <div class="photo-label">${photo.photoNumber}</div>
+                    <h3>${photo.title}</h3>
+                    <p>${photo.description}</p>
+                </div>
+            `;
+            hkPhotosContainer.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>

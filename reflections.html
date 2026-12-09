@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Reflection – The Trinitarian Hotel</title>
+    <style>
+        :root {
+            --header-image: url('https://i.pinimg.com/736x/75/96/19/759619be8223f38661b818e05b8accf2.jpg');
+            --body-bg-image: url('https://i.pinimg.com/736x/c3/a0/67/c3a067bebb221b08383b497d96d2ae1d.jpg');
+            --wine-red: #722F37;
+            --dark-wine: #4B1822;
+            --text-color: #FFFFFF;
+        }
+
+        @font-face {
+            font-family: 'Nunito';
+            src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'Nunito';
+            src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
+            font-weight: bold;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #1A080D;
+            background-image: var(--body-bg-image);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            background-color: var(--dark-wine);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--wine-red);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover {
+            text-decoration: underline;
+        }
+
+        .logo-mark {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            flex-shrink: 0;
+        }
+
+        .logo-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            text-decoration: underline;
+        }
+
+        /* PAGE LAYOUT CONTAINER */
+        .page-container {
+            max-width: 1000px;
+            margin: 20px auto 40px;
+            padding: 0 15px;
+        }
+
+        /* TOP BANNER IMAGE */
+        .top-banner {
+            width: 100%;
+            height: 140px;
+            background-image: var(--header-image);
+            background-size: cover;
+            background-position: center;
+            border-radius: 6px;
+            border: 2px solid var(--wine-red);
+            margin-bottom: 20px;
+        }
+
+        /* PLAIN COLOR MAIN CONTAINER BOX */
+        .main-box {
+            width: 100%;
+            background-color: var(--wine-red);
+            border-radius: 8px;
+            border: 2px solid var(--dark-wine);
+            padding: 45px 32px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .tagline-badge {
+            display: inline-block;
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #f5ecee;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* GROUP PHOTOS SECTION */
+        .photos-box {
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .photos-box h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .group-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .group-photo-card {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background-color: #1A080D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-frame.portrait {
+            aspect-ratio: 3 / 4;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #f0e6e8;
+            text-align: center;
+        }
+
+        /* REFLECTION ESSAY PANEL */
+        .reflection-panel {
+            background-color: var(--dark-wine);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 32px 36px;
+        }
+
+        .reflection-panel h2 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            padding-bottom: 10px;
+        }
+
+        .reflection-panel p {
+            font-size: 15px;
+            color: #f5ecee;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .reflection-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            .main-box {
+                padding: 30px 20px;
+            }
+
+            .reflection-panel {
+                padding: 24px 20px;
+            }
+
+            .group-photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="index.html" class="logo" title="Back to Home">
+            <span class="logo-mark"><img src="logo.jpg" alt="The Trinitarian Hotel Logo"></span>
+            <span>The Trinitarian Hotel</span>
+        </a>
+        <nav>
+            <a href="front-desk.html">Front Desk</a>
+            <a href="housekeeping.html">Housekeeping</a>
+            <a href="reflections.html" class="active">Group Reflection</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <!-- TOP BANNER -->
+        <div class="top-banner"></div>
+
+        <!-- MAIN CONTAINER -->
+        <main class="main-box">
+            <div class="page-header">
+                <div class="tagline-badge">Group 4 • Second Term Experience</div>
+                <h1>Group Reflection</h1>
+                <p>
+                    Looking back on our teamwork, challenges, and growth across Mini-PETA 1, Mini-PETA 2, and Mini-PETA 3.
+                </p>
+            </div>
+
+            <!-- GROUP PICTURES -->
+            <section class="photos-box">
+                <h2>Group 4 Documentation</h2>
+                <div class="group-photo-grid">
+                    <figure class="group-photo-card">
+                        <div class="photo-frame">
+                            <img src="complete.jpg" alt="Group 4 standing together after the hotel demonstrations">
+                        </div>
+                        <figcaption class="photo-caption">
+                            Group 4 together after completing our Front Office and Housekeeping demonstrations.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="group-photo-card">
+                        <div class="photo-frame portrait">
+                            <img src="ey.jpg" alt="Group 4 posing together in a fun group pyramid">
+                        </div>
+                        <figcaption class="photo-caption">
+                            Celebrating our teamwork and successful Mini-PETA presentations!
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- REFLECTION ESSAY -->
+            <article class="reflection-panel">
+                <h2>Our Second Term Journey</h2>
+
+                <p>
+                    This second term was full of activities that really focused on coordination and teamwork. Although there were definitely some rough patches, overall it was an enjoyable way of developing our skills in both skilled subjects.
+                </p>
+
+                <p>
+                    <strong>Mini PETA 1:</strong> We collectively agreed it was fun, roleplaying as hotel staff in uniforms—some were happy to be able to dress up. Our biggest strength guiding us here was our brilliancy in language, since most of us were familiar if not fluent in English. Although we enjoyed it, we did have some setbacks, like lack of preparation with our lines and a bit of errors in the sequence of the roleplay. In short, Mini PETA 1 was the most memorable and fun due to the opportunity to show off our expertise in communication to effectively imitate being in the shoes of front desk receptionists and guests.
+                </p>
+
+                <p>
+                    <strong>Mini PETA 2:</strong> This task was less structured, allowing us the freedom to do the work based on our decisions alone. Still, we were able to accomplish what we needed—identifying the tools and equipment of the housekeeping department and taking group photos to include in the website. From what I observed, no one really struggled to identify the tools, as we usually help do chores like in housekeeping. However, the lack of structure gave some troubles in maintaining the order of our tasks, yet we were able to resolve and complete everything accordingly.
+                </p>
+
+                <p>
+                    <strong>Mini PETA 3:</strong> This final task was serious and more collaborative, and it still required our minds as we looked back at our past works and evaluated our commitment. This PETA was definitely the most meaningful, as we were able to recollect how we grew within the term, using the start as a reference point to measure our capabilities now. We learned that each of us had strengths—some didn't share theirs right away, yet even those members had skills only they could do.
+                </p>
+
+                <p>
+                    Every activity was accomplished with our collective efforts, and every activity helped us bond and prosper into skilled students. These tasks united us as a team while also highlighting our individual experiences in these subsections of the front office and housekeeping department demonstrations. And that is exactly why I firmly say that Group 4 did well.
+                </p>
+            </article>
+        </main>
+    </div>
+
+</body>
+</html>
